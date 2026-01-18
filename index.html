@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ohio Nationalist Network</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700;900&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Work Sans', sans-serif;
+            font-weight: 300;
+            background-color: #1a1a1a;
+            color: #e8e8e8;
+            line-height: 1.6;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Oswald', sans-serif;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+        
+        @media (min-width: 640px) {
+            .container {
+                padding: 0 1.5rem;
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .container {
+                padding: 0 2rem;
+            }
+        }
+        
+        .divider-brutalist {
+            width: 100%;
+            height: 8px;
+            background: linear-gradient(90deg, #b87333 0%, #4a90a4 100%);
+            position: relative;
+        }
+        
+        .divider-brutalist::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(0, 0, 0, 0.3) 10px,
+                rgba(0, 0, 0, 0.3) 20px
+            );
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.75rem 3rem;
+            font-size: 1.25rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: all 0.1s ease-in;
+        }
+        
+        .btn-primary {
+            background-color: #b87333;
+            color: #1a1a1a;
+        }
+        
+        .btn-primary:hover {
+            background-color: #a86323;
+            transform: scale(1.05);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+        
+        .btn-secondary {
+            background-color: #4a90a4;
+            color: #1a1a1a;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #3a7f94;
+            transform: scale(1.05);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+        
+        .icon {
+            width: 1.25rem;
+            height: 1.25rem;
+            margin-left: 0.75rem;
+        }
+        
+        .icon-lg {
+            width: 3rem;
+            height: 3rem;
+        }
+        
+        /* Hero Section */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            background-image: url('images/hero-background.png');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background-color: rgba(0, 0, 0, 0.6);
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            max-width: 64rem;
+        }
+        
+        .hero h1 {
+            font-size: 4.5rem;
+            margin-bottom: 2rem;
+            line-height: 0.9;
+            letter-spacing: -0.05em;
+        }
+        
+        @media (min-width: 768px) {
+            .hero h1 {
+                font-size: 8rem;
+            }
+        }
+        
+        .hero p {
+            font-size: 1.25rem;
+            font-weight: 300;
+            margin-bottom: 3rem;
+            max-width: 42rem;
+            line-height: 1.8;
+        }
+        
+        @media (min-width: 768px) {
+            .hero p {
+                font-size: 1.5rem;
+            }
+        }
+        
+        /* About Section */
+        .about {
+            padding: 8rem 0;
+            background-color: #242424;
+            position: relative;
+        }
+        
+        .about-texture {
+            position: absolute;
+            inset: 0;
+            opacity: 0.3;
+            background-image: url('images/pattern-texture.png');
+            background-repeat: repeat;
+        }
+        
+        .about-grid {
+            display: grid;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 10;
+        }
+        
+        @media (min-width: 768px) {
+            .about-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        .about h2 {
+            font-size: 3.75rem;
+            margin-bottom: 2rem;
+        }
+        
+        @media (min-width: 768px) {
+            .about h2 {
+                font-size: 4.5rem;
+            }
+        }
+        
+        .about p {
+            font-size: 1.125rem;
+            font-weight: 300;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+        
+        .about-image {
+            height: 24rem;
+            background-image: url('images/community-section.png');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        /* Values Section */
+        .values {
+            padding: 8rem 0;
+            background-color: #1a1a1a;
+        }
+        
+        .values h2 {
+            font-size: 3.75rem;
+            margin-bottom: 5rem;
+            text-align: center;
+        }
+        
+        @media (min-width: 768px) {
+            .values h2 {
+                font-size: 4.5rem;
+            }
+        }
+        
+        .values-grid {
+            display: grid;
+            gap: 2rem;
+        }
+        
+        @media (min-width: 768px) {
+            .values-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        
+        .value-card {
+            background-color: #242424;
+            padding: 3rem;
+            border-left: 8px solid #b87333;
+            transition: all 0.1s ease-in;
+        }
+        
+        .value-card:hover {
+            border-left-color: #4a90a4;
+            transform: translateX(0.5rem);
+        }
+        
+        .value-icon {
+            width: 5rem;
+            height: 5rem;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .value-icon.copper {
+            background-color: #b87333;
+        }
+        
+        .value-icon.blue {
+            background-color: #4a90a4;
+        }
+        
+        .value-card h3 {
+            font-size: 1.875rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .value-card p {
+            font-size: 1rem;
+            font-weight: 300;
+            line-height: 1.8;
+        }
+        
+        /* Join Section */
+        .join {
+            padding: 10rem 0;
+            position: relative;
+            overflow: hidden;
+            background-image: url('images/join-background.png');
+            background-size: cover;
+            background-position: center;
+            text-align: center;
+        }
+        
+        .join-overlay {
+            position: absolute;
+            inset: 0;
+            background-color: rgba(0, 0, 0, 0.7);
+        }
+        
+        .join-content {
+            position: relative;
+            z-index: 10;
+        }
+        
+        .join-icon {
+            width: 8rem;
+            height: 8rem;
+            margin: 0 auto 3rem;
+            background-image: url('images/values-icon.png');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .join h2 {
+            font-size: 3.75rem;
+            margin-bottom: 2rem;
+        }
+        
+        @media (min-width: 768px) {
+            .join h2 {
+                font-size: 6rem;
+            }
+        }
+        
+        .join p {
+            font-size: 1.25rem;
+            font-weight: 300;
+            margin-bottom: 4rem;
+            max-width: 48rem;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.8;
+        }
+        
+        @media (min-width: 768px) {
+            .join p {
+                font-size: 1.5rem;
+            }
+        }
+        
+        .join .btn {
+            font-size: 1.25rem;
+            padding: 2rem 4rem;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #0f0f0f;
+            padding: 3rem 0;
+            border-top: 4px solid #b87333;
+            text-align: center;
+        }
+        
+        footer p {
+            font-size: 0.875rem;
+            font-weight: 300;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: #a8a8a8;
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-overlay"></div>
+        <div class="container">
+            <div class="hero-content">
+                <h1>OHIO<br>NATIONALIST<br>NETWORK</h1>
+                <div class="divider-brutalist" style="margin-bottom: 2rem;"></div>
+                <p>A brotherhood forged in strength, heritage, and unwavering purpose. We stand together as guardians of tradition and builders of community across Ohio.</p>
+                <a href="https://t.me/ONNVETTING" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                    Join the Network
+                    <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about">
+        <div class="about-texture"></div>
+        <div class="container">
+            <div class="about-grid">
+                <div>
+                    <h2>WHO WE ARE</h2>
+                    <div class="divider-brutalist" style="max-width: 28rem; margin-bottom: 2rem;"></div>
+                    <p>The Ohio Nationalist Network is a collective of individuals united by shared values rooted in White heritage and tradition. We are builders, protectors, and keepers of ancestral wisdom in the modern age.</p>
+                    <p>Our network spans across Ohio, connecting those who seek to preserve cultural identity, foster meaningful brotherhood, and stand firm against the erosion of traditional values.</p>
+                </div>
+                <div class="about-image"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Values Section -->
+    <section class="values">
+        <div class="container">
+            <h2>OUR PILLARS</h2>
+            <div class="values-grid">
+                <!-- Pillar 1 -->
+                <div class="value-card">
+                    <div class="value-icon copper">
+                        <svg class="icon-lg" fill="none" stroke="#1a1a1a" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" stroke-width="2.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M20.618 5.984A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                        </svg>
+                    </div>
+                    <h3>Heritage</h3>
+                    <p>We honor the traditions, wisdom, and strength of our ancestors. Our heritage is not a relic—it is a living foundation that guides our actions and shapes our identity.</p>
+                </div>
+
+                <!-- Pillar 2 -->
+                <div class="value-card">
+                    <div class="value-icon blue">
+                        <svg class="icon-lg" fill="none" stroke="#1a1a1a" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" stroke-width="2.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                        </svg>
+                    </div>
+                    <h3>Brotherhood</h3>
+                    <p>True strength lies in unity. We stand shoulder to shoulder, supporting one another through challenges and celebrating victories as one. Brotherhood is our bond and our power.</p>
+                </div>
+
+                <!-- Pillar 3 -->
+                <div class="value-card">
+                    <div class="value-icon copper">
+                        <svg class="icon-lg" fill="none" stroke="#1a1a1a" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" stroke-width="2.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 3L5 7m0 0l4 4M5 7h11a4 4 0 010 8h-4m4 0l-4 4m4-4l4-4"></path>
+                        </svg>
+                    </div>
+                    <h3>Strength</h3>
+                    <p>We cultivate physical, mental, and spiritual fortitude. Strength is not aggression—it is discipline, resilience, and the unwavering resolve to protect what matters most.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Join Section -->
+    <section class="join">
+        <div class="join-overlay"></div>
+        <div class="container">
+            <div class="join-content">
+                <div class="join-icon"></div>
+                <h2>ANSWER THE CALL</h2>
+                <div class="divider-brutalist" style="max-width: 28rem; margin: 0 auto 3rem;"></div>
+                <p>If you seek brotherhood rooted in tradition, strength, and purpose, the Ohio Nationalist Network welcomes you. Begin your journey by connecting with us through our vetting process.</p>
+                <a href="https://t.me/ONNVETTING" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                    Contact Vetting
+                    <svg class="icon" style="width: 1.5rem; height: 1.5rem;" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>Ohio Nationalist Network © 2026 | Strength Through Unity</p>
+        </div>
+    </footer>
+</body>
+</html>
